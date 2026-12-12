@@ -89,6 +89,12 @@ func Read() *viper.Viper {
 	cfg.SetDefault("OM_REDIS_POOL_MAX_ACTIVE", 500)
 	cfg.SetDefault("OM_REDIS_POOL_IDLE_TIMEOUT", time.Minute)
 
+	// Logical Redis database index to SELECT after connecting. Applies to both
+	// the write and read connections. Useful for sharing one Redis server
+	// between several applications. Not supported by Redis Cluster, which
+	// only has database 0.
+	cfg.SetDefault("OM_REDIS_DB", 0)
+
 	// Enable TLS for Redis connections.  Cannot be controlled independently on
 	// a per-instance basis; it is either on for the write host and all read
 	// hosts, or off for all of them.

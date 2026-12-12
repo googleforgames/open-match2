@@ -186,6 +186,7 @@ func New(cfg *viper.Viper) (*redisReplicator, error) {
 							dialOptions := []redis.DialOption{
 								redis.DialUsername(cfg.GetString("OM_REDIS_READ_USER")),
 								redis.DialPassword(cfg.GetString("OM_REDIS_READ_PASSWORD")),
+								redis.DialDatabase(cfg.GetInt("OM_REDIS_DB")),
 								redis.DialConnectTimeout(cfg.GetDuration("OM_REDIS_POOL_IDLE_TIMEOUT")),
 								redis.DialReadTimeout(cfg.GetDuration("OM_REDIS_POOL_IDLE_TIMEOUT")),
 							}
@@ -268,6 +269,7 @@ func New(cfg *viper.Viper) (*redisReplicator, error) {
 							dialOptions := []redis.DialOption{
 								redis.DialUsername(cfg.GetString("OM_REDIS_WRITE_USER")),
 								redis.DialPassword(cfg.GetString("OM_REDIS_WRITE_PASSWORD")),
+								redis.DialDatabase(cfg.GetInt("OM_REDIS_DB")),
 								redis.DialConnectTimeout(cfg.GetDuration("OM_REDIS_POOL_IDLE_TIMEOUT")),
 								redis.DialReadTimeout(cfg.GetDuration("OM_REDIS_POOL_IDLE_TIMEOUT")),
 							}
